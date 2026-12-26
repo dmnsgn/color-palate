@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>color-palate by Damien Seguin (https://github.com/dmnsgn)</title>
+    <style>
+      :root {
+        --color-dark: #222222;
+        --color-light: #f2f2f2;
+        --color-accent: #95171d;
+      }
+
+      body {
+        margin: 0;
+        overscroll-behavior: none;
+        font-family: sans-serif;
+        color: var(--color-dark);
+        background-color: var(--color-light);
+      }
+
+      main {
+        padding: 0 20px;
+      }
+
+      .Demo {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        gap: 20px;
+        align-items: start;
+        margin-top: 40px;
+      }
+
+      .Dropzone {
+        display: flex;
+        justify-content: center;
+        background: repeating-conic-gradient(
+            alpha(from var(--color-dark) / 25%) 0 25%,
+            alpha(from var(--color-light) / 25%) 0 50%
+          )
+          0 0 / 16px 16px;
+      }
+
+      .Dropzone-canvas {
+        max-width: 100%;
+        max-height: 80vh;
+      }
+
+      .Demo-hint {
+        margin: 8px 0;
+        font-size: 12px;
+        opacity: 0.6;
+      }
+
+      .Group + .Group {
+        margin-top: 28px;
+      }
+
+      .Group-title {
+        padding-bottom: 6px;
+        margin: 0 0 12px;
+        font-size: 16px;
+        border-bottom: 1px solid var(--color-dark);
+      }
+
+      .Variant {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .Variant-palette {
+        display: flex;
+      }
+
+      .Swatch {
+        flex-basis: 0;
+        min-width: 0;
+      }
+
+      .Swatch-color {
+        height: 32px;
+      }
+
+      .Swatch-color--other {
+        background: repeating-linear-gradient(
+          45deg,
+          #cccccc 0 4px,
+          #e4e4e4 4px 8px
+        );
+      }
+
+      .Swatch-label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font: 10px monospace;
+        white-space: pre;
+        opacity: 0.6;
+      }
+
+      @media (max-width: 600px) {
+        .Demo,
+        .Variant {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+    </style>
+    <meta content="ie=edge" http-equiv="X-UA-Compatible" />
+  </head>
+  <body>
+    <main>
+      <h1>color-palate</h1>
+      <section class="Demo">
+        <div>
+          <div class="Dropzone">
+            <canvas class="Dropzone-canvas"></canvas>
+          </div>
+          <p class="Demo-hint">Drag an image above, or use "Load image".</p>
+        </div>
+        <div class="Demo-groups"></div>
+      </section>
+    </main>
+    <script type="module" async src="web_modules/es-module-shims.js"></script>
+    <script type="importmap-shim" src="web_modules/import-map.json"></script>
+
+    <script type="module-shim" src="examples/index.js"></script>
+  </body>
+</html>

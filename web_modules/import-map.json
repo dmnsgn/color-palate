@@ -1,0 +1,17 @@
+{
+  "imports": {
+    "@lokesh.dhakar/quantize": "./@lokesh.dhakar/quantize.js",
+    "es-module-shims": "./es-module-shims.js",
+    "es-module-shims/debug": "./es-module-shims/debug.js",
+    "es-module-shims/wasm": "./es-module-shims/wasm.js",
+    "es-module-shims/typescript-transform": "./es-module-shims/typescript-transform.js",
+    "fmix": "./fmix.js",
+    "k-clustering": "./k-clustering.js",
+    "lerp": "./lerp.js",
+    "pex-color": "./pex-color.js",
+    "smootherstep": "./smootherstep.js",
+    "tweakpane": "./tweakpane.js",
+    "value-format-table": "./value-format-table.js",
+    "color-palate": "../index.js"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "name": "color-palate",
+  "version": "1.0.0",
+  "description": "A sommelier's eye for color. Perception-based dominant color palette extraction using a Human Color Dictionary, after Shyndali et al.",
+  "keywords": [
+    "color",
+    "colour",
+    "palette",
+    "color-palette",
+    "color-extraction",
+    "dominant-color",
+    "dominant-colors",
+    "color-quantization",
+    "image",
+    "perception",
+    "perceptual",
+    "human-color-dictionary",
+    "k-means",
+    "lab",
+    "ciede2000"
+  ],
+  "homepage": "https://github.com/dmnsgn/color-palate",
+  "bugs": "https://github.com/dmnsgn/color-palate/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dmnsgn/color-palate.git"
+  },
+  "funding": [
+    {
+      "type": "individual",
+      "url": "https://paypal.me/dmnsgn"
+    },
+    {
+      "type": "individual",
+      "url": "https://commerce.coinbase.com/checkout/56cbdf28-e323-48d8-9c98-7019e72c97f3"
+    }
+  ],
+  "license": "MIT",
+  "author": "Damien Seguin (https://github.com/dmnsgn)",
+  "sideEffects": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "main": "./index.js",
+  "types": "./types/index.d.ts",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "fmix": "^1.0.0",
+    "k-clustering": "^1.0.0",
+    "pex-color": "^2.3.0"
+  },
+  "devDependencies": {
+    "@lokesh.dhakar/quantize": "^1.4.0",
+    "es-module-shims": "^2.8.4",
+    "lerp": "^1.0.3",
+    "sharp": "^0.35.6",
+    "smootherstep": "^1.0.0",
+    "tweakpane": "^4.0.5",
+    "value-format-table": "^1.0.0"
+  },
+  "packageManager": "npm@11.12.1",
+  "engines": {
+    "node": ">=26.0.0",
+    "snowdev": ">=3.0.0-alpha.6"
+  },
+  "snowdev": {
+    "resolve": {
+      "exclude": [
+        "**/sharp/**"
+      ]
+    }
+  }
+}
