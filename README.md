@@ -71,7 +71,168 @@ extractColors(image, { method: "histogram", dictionary: null });
 
 <!-- api-start -->
 
-Auto-generated API content.
+<a name="module_colorPalate"></a>
+
+## colorPalate
+
+- [colorPalate](#module_colorPalate)
+  - _static_
+    - [.STIMULI](#module_colorPalate.STIMULI) : <code>Array.&lt;string&gt;</code>
+    - [.HCD](#module_colorPalate.HCD) : <code>Array.&lt;string&gt;</code>
+    - [.deltaE00(lab1, lab2)](#module_colorPalate.deltaE00) ⇒ <code>number</code>
+    - [.buildDictionary(responses, [options])](#module_colorPalate.buildDictionary) ⇒ <code>Array.&lt;string&gt;</code>
+    - [.default(image, [options])](#module_colorPalate.default) ⇒ <code>Array.&lt;string&gt;</code> \| [<code>Array.&lt;WeightedColor&gt;</code>](#module_colorPalate..WeightedColor)
+    - [.bestMatch(palette1, palette2)](#module_colorPalate.bestMatch) ⇒ <code>number</code>
+    - [.emd(palette1, palette2)](#module_colorPalate.emd) ⇒ <code>number</code>
+  - _inner_
+    - [~Lab](#module_colorPalate..Lab) : <code>Array.&lt;number&gt;</code>
+    - [~ImageLike](#module_colorPalate..ImageLike) : <code>object</code>
+    - [~ExtractColorsOptions](#module_colorPalate..ExtractColorsOptions) : <code>object</code>
+    - [~WeightedColor](#module_colorPalate..WeightedColor) : <code>object</code>
+
+<a name="module_colorPalate.STIMULI"></a>
+
+### colorPalate.STIMULI : <code>Array.&lt;string&gt;</code>
+
+The 120 stimuli of Shyndali et al. (Fig. 2a), from Muratbekova and Shamoi
+(2024): 8 hues, 3 saturations, 5 intensities.
+
+**Kind**: static constant of [<code>colorPalate</code>](#module_colorPalate)
+<a name="module_colorPalate.HCD"></a>
+
+### colorPalate.HCD : <code>Array.&lt;string&gt;</code>
+
+The 64 color Human Color Dictionary of Shyndali et al. (Fig. 7a).
+
+**Kind**: static constant of [<code>colorPalate</code>](#module_colorPalate)
+<a name="module_colorPalate.deltaE00"></a>
+
+### colorPalate.deltaE00(lab1, lab2) ⇒ <code>number</code>
+
+Compute the CIEDE2000 color difference with kL = kC = kH = 1.
+
+**Kind**: static method of [<code>colorPalate</code>](#module_colorPalate)
+**See**: [https://doi.org/10.1002/col.20070](https://doi.org/10.1002/col.20070)
+
+| Param | Type                                         |
+| ----- | -------------------------------------------- |
+| lab1  | [<code>Lab</code>](#module_colorPalate..Lab) |
+| lab2  | [<code>Lab</code>](#module_colorPalate..Lab) |
+
+<a name="module_colorPalate.buildDictionary"></a>
+
+### colorPalate.buildDictionary(responses, [options]) ⇒ <code>Array.&lt;string&gt;</code>
+
+Build a color dictionary from a perceptual experiment with the greedy
+co-occurrence selection of Shyndali et al.
+
+**Kind**: static method of [<code>colorPalate</code>](#module_colorPalate)
+
+| Param            | Type                                             | Default              | Description                                                                |
+| ---------------- | ------------------------------------------------ | -------------------- | -------------------------------------------------------------------------- |
+| responses        | <code>Array.&lt;Array.&lt;boolean&gt;&gt;</code> |                      | One row per participant, one column per color: true when marked as unique. |
+| [options]        | <code>object</code>                              |                      |                                                                            |
+| [options.size]   | <code>number</code>                              | <code>64</code>      | Dictionary size.                                                           |
+| [options.colors] | <code>Array.&lt;string&gt;</code>                | <code>STIMULI</code> | Colors matching the responses columns.                                     |
+
+<a name="module_colorPalate.default"></a>
+
+### colorPalate.default(image, [options]) ⇒ <code>Array.&lt;string&gt;</code> \| [<code>Array.&lt;WeightedColor&gt;</code>](#module_colorPalate..WeightedColor)
+
+Extract dominant colors from an image, most frequent first. Fewer than `k`
+colors are returned when the image doesn't hold enough.
+
+**Kind**: static method of [<code>colorPalate</code>](#module_colorPalate)
+**Returns**: <code>Array.&lt;string&gt;</code> \| [<code>Array.&lt;WeightedColor&gt;</code>](#module_colorPalate..WeightedColor) - Hex colors, or weighted colors with
+`weights`.
+**See**: [https://arxiv.org/abs/2610.32473](https://arxiv.org/abs/2610.32473)
+
+| Param     | Type                                                                           |
+| --------- | ------------------------------------------------------------------------------ |
+| image     | [<code>ImageLike</code>](#module_colorPalate..ImageLike)                       |
+| [options] | [<code>ExtractColorsOptions</code>](#module_colorPalate..ExtractColorsOptions) |
+
+<a name="module_colorPalate.bestMatch"></a>
+
+### colorPalate.bestMatch(palette1, palette2) ⇒ <code>number</code>
+
+Compute the Best-Match (Optimal Palette Matching) similarity of two palettes:
+the score of their worst color pair under the best permutation. Runs in
+O(k!).
+
+**Kind**: static method of [<code>colorPalate</code>](#module_colorPalate)
+**Returns**: <code>number</code> - Percentage, higher is more similar.
+
+| Param    | Type                              | Description                |
+| -------- | --------------------------------- | -------------------------- |
+| palette1 | <code>Array.&lt;string&gt;</code> |                            |
+| palette2 | <code>Array.&lt;string&gt;</code> | Same length as `palette1`. |
+
+<a name="module_colorPalate.emd"></a>
+
+### colorPalate.emd(palette1, palette2) ⇒ <code>number</code>
+
+Compute the Earth Mover's Distance similarity of two palettes. Runs in O(k!).
+
+**Kind**: static method of [<code>colorPalate</code>](#module_colorPalate)
+**Returns**: <code>number</code> - Percentage, higher is more similar.
+
+| Param    | Type                              | Description                |
+| -------- | --------------------------------- | -------------------------- |
+| palette1 | <code>Array.&lt;string&gt;</code> |                            |
+| palette2 | <code>Array.&lt;string&gt;</code> | Same length as `palette1`. |
+
+<a name="module_colorPalate..Lab"></a>
+
+### colorPalate~Lab : <code>Array.&lt;number&gt;</code>
+
+CIELAB D65 as [L, a, b] in CIE units: 0 <= L <= 100.
+
+**Kind**: inner typedef of [<code>colorPalate</code>](#module_colorPalate)
+<a name="module_colorPalate..ImageLike"></a>
+
+### colorPalate~ImageLike : <code>object</code>
+
+**Kind**: inner typedef of [<code>colorPalate</code>](#module_colorPalate)
+**Properties**
+
+| Name   | Type                                                      | Description          |
+| ------ | --------------------------------------------------------- | -------------------- |
+| data   | <code>Uint8Array</code> \| <code>Uint8ClampedArray</code> | RGBA bytes, in sRGB. |
+| width  | <code>number</code>                                       |                      |
+| height | <code>number</code>                                       |                      |
+
+<a name="module_colorPalate..ExtractColorsOptions"></a>
+
+### colorPalate~ExtractColorsOptions : <code>object</code>
+
+**Kind**: inner typedef of [<code>colorPalate</code>](#module_colorPalate)
+**Properties**
+
+| Name            | Type                                                                  | Default                         | Description                                            |
+| --------------- | --------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------------ |
+| [k]             | <code>number</code>                                                   | <code>5</code>                  | Number of colors.                                      |
+| [method]        | <code>&quot;kmeans&quot;</code> \| <code>&quot;histogram&quot;</code> | <code>&quot;kmeans&quot;</code> |                                                        |
+| [space]         | <code>&quot;lab&quot;</code> \| <code>&quot;rgb&quot;</code>          | <code>&quot;lab&quot;</code>    | Clustering space for k-means.                          |
+| [init]          | <code>&quot;random&quot;</code> \| <code>&quot;kmeans++&quot;</code>  | <code>&quot;random&quot;</code> | Centroids initialization for k-means.                  |
+| [dictionary]    | <code>Array.&lt;string&gt;</code> \| <code>null</code>                | <code>HCD</code>                | Colors to map to. `null` runs the unmodified baseline. |
+| [bins]          | <code>number</code>                                                   | <code>8</code>                  | Histogram bins per channel.                            |
+| [size]          | <code>number</code> \| <code>null</code>                              | <code>128</code>                | Longest side to downscale to. `null` keeps all pixels. |
+| [maxIterations] | <code>number</code>                                                   | <code>300</code>                | K-means iterations limit.                              |
+| [seed]          | <code>number</code>                                                   | <code>1</code>                  | Random seed.                                           |
+| [weights]       | <code>boolean</code>                                                  | <code>false</code>              | Return colors with their share of the image.           |
+
+<a name="module_colorPalate..WeightedColor"></a>
+
+### colorPalate~WeightedColor : <code>object</code>
+
+**Kind**: inner typedef of [<code>colorPalate</code>](#module_colorPalate)
+**Properties**
+
+| Name   | Type                | Description                                                                                                               |
+| ------ | ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| color  | <code>string</code> | Hex color.                                                                                                                |
+| weight | <code>number</code> | Share of the non-transparent pixels, between 0 and 1. Sums to less than 1 when a histogram has more than `k` bins filled. |
 
 <!-- api-end -->
 
